@@ -23,6 +23,7 @@ public class AdvancedEnemyController : MonoBehaviour
     private bool canShoot = true;
     //private SpriteRenderer spriteRenderer;
     private Color originalColor;
+    private EnemyCrowdingAvoidance crowdingAvoidance; //отталкивание
 
     private void Awake()
     {
@@ -35,6 +36,7 @@ public class AdvancedEnemyController : MonoBehaviour
     }
     void Start()
     {
+        crowdingAvoidance = GetComponent<EnemyCrowdingAvoidance>(); //отталкивание
         playerTarget = GameObject.FindGameObjectWithTag("Player").transform;
     }
 
@@ -59,25 +61,36 @@ public class AdvancedEnemyController : MonoBehaviour
 
     void HandleMovement(float distance)
     {
-        Vector2 direction = (playerTarget.position - transform.position).normalized;
+        // Вычисляем базовое направление движения
+        Vector2 baseDirection = (playerTarget.position - transform.position).normalized;
+        Vector2 movement = Vector2.zero;
 
         if (distance > stoppingDistance)
         {
             // Двигаемся к игроку
             isRetreating = false;
-            transform.position = Vector2.MoveTowards(transform.position, playerTarget.position, moveSpeed * Time.deltaTime);
+            movement = baseDirection * moveSpeed * Time.deltaTime;
         }
         else if (distance < retreatDistance)
         {
             // Отступаем от игрока
             isRetreating = true;
-            transform.position = Vector2.MoveTowards(transform.position, playerTarget.position, -moveSpeed * Time.deltaTime);
+            movement = -baseDirection * moveSpeed * Time.deltaTime;
         }
         else
         {
             // Стоим на месте
             isRetreating = false;
         }
+        // Добавляем избегание скучивания, если компонент существует
+        if (crowdingAvoidance != null)
+        {
+            Vector2 avoidanceVelocity = crowdingAvoidance.GetAvoidanceVelocity() * Time.deltaTime;
+            movement += avoidanceVelocity;
+        }
+
+        // Применяем итоговое движение
+        transform.position += (Vector3)movement;
     }
 
     void HandleRotation()

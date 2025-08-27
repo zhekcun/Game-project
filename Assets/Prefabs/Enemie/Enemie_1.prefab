@@ -14,7 +14,8 @@ GameObject:
   - component: {fileID: 282399587124248212}
   - component: {fileID: 6626130670638208709}
   - component: {fileID: 2577050052972931820}
-  m_Layer: 0
+  - component: {fileID: 1042357378030663860}
+  m_Layer: 7
   m_Name: Enemie_1
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -78,7 +79,7 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
+  m_SortingLayerID: 1020137181
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_Sprite: {fileID: 2843611366309242861, guid: 5c18cdc85086f0c418dd3d8f46d08f88, type: 3}
@@ -184,7 +185,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e5a7bd2bb32bff74ea599eb98245fea1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  maxHealth: 30
+  maxHealth: 50
   deathEffect: {fileID: 0}
 --- !u!114 &2577050052972931820
 MonoBehaviour:
@@ -201,14 +202,32 @@ MonoBehaviour:
   moveSpeed: 3
   stoppingDistance: 5
   retreatDistance: 2
-  shootingDistance: 6
+  shootingDistance: 8
   health: 50
   bulletCount: 3
   timeBetweenShots: 0.3
   timeBetweenBursts: 2
-  bulletSpread: 15
+  bulletSpread: 6
   enemyBulletPrefab: {fileID: 2157561711537627700, guid: 0e82cb065b20f5747ad0da1e3f1abc2e, type: 3}
   firePoint: {fileID: 340460942345635869}
+--- !u!114 &1042357378030663860
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6959158060718408376}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ba8704aa7a19c84c9a7860c62781d64, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  personalSpaceRadius: 0.5
+  personalSpaceOffset: {x: 0, y: 0.5}
+  repulsionForce: 2
+  enemyLayer:
+    serializedVersion: 2
+    m_Bits: 128
 --- !u!1 &8152963336106873898
 GameObject:
   m_ObjectHideFlags: 0
@@ -218,7 +237,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 340460942345635869}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: FirePoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}
