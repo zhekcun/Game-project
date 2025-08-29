@@ -185,8 +185,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e5a7bd2bb32bff74ea599eb98245fea1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  maxHealth: 50
+  maxHealth: 30
   deathEffect: {fileID: 0}
+  experienceOrbPrefab: {fileID: 798820930424367018, guid: 6bfa3929add12854cb89aec21585e1b8, type: 3}
+  minOrbs: 1
+  maxOrbs: 2
+  experiencePerOrb: 10
 --- !u!114 &2577050052972931820
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -222,9 +226,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4ba8704aa7a19c84c9a7860c62781d64, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  personalSpaceRadius: 0.5
+  personalSpaceRadius: 2
   personalSpaceOffset: {x: 0, y: 0.5}
-  repulsionForce: 2
+  repulsionForce: 4
   enemyLayer:
     serializedVersion: 2
     m_Bits: 128

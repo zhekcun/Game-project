@@ -68,6 +68,19 @@ public class Timer : MonoBehaviour
         ResetTimer();
         StartTimer();
     }
+    public void PauseTimer()
+    {
+        isRunning = false;
+    }
+
+    public void ResumeTimer()
+    {
+        if (elapsedTime > 0)
+        {
+            isRunning = true;
+            timerCoroutine = StartCoroutine(TimerRoutine());
+        }
+    }
 
     private IEnumerator TimerRoutine()
     {

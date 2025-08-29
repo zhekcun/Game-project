@@ -173,6 +173,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   maxHealth: 30
   deathEffect: {fileID: 0}
+  experienceOrbPrefab: {fileID: 798820930424367018, guid: 6bfa3929add12854cb89aec21585e1b8, type: 3}
+  minOrbs: 1
+  maxOrbs: 1
+  experiencePerOrb: 5
 --- !u!50 &7883024299906993789
 Rigidbody2D:
   serializedVersion: 5

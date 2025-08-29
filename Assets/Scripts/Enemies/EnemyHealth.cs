@@ -6,6 +6,12 @@ public class EnemyHealth : MonoBehaviour
     public int maxHealth = 30;
     public GameObject deathEffect;
 
+    [Header("Experience Settings")]
+    public GameObject experienceOrbPrefab; // Префаб объекта опыта
+    public int minOrbs = 1; // Минимальное количество сфер опыта
+    public int maxOrbs = 1; // Максимальное количество сфер опыта
+    public int experiencePerOrb = 10; // Опыт за одну сферу
+
     private int currentHealth;
 
     void Start()
@@ -30,10 +36,33 @@ public class EnemyHealth : MonoBehaviour
         {
             Instantiate(deathEffect, transform.position, Quaternion.identity);
         }
-
-        // Награда за убийство (опыт, монеты)
-        // PlayerStats.instance.AddExperience(10);
-
+        // Создаем объекты опыта
+        SpawnExperienceOrbs();
         Destroy(gameObject);
+    }
+
+    void SpawnExperienceOrbs()
+    {
+        if (experienceOrbPrefab == null) return;
+
+        // Определяем случайное количество сфер опыта
+        int orbCount = Random.Range(minOrbs, maxOrbs + 1);
+
+        for (int i = 0; i < orbCount; i++)
+        {
+            // Создаем сферу опыта
+            GameObject orb = Instantiate(experienceOrbPrefab, transform.position, Quaternion.identity);
+
+            // Добавляем небольшой разброс позиции
+            Vector2 randomOffset = Random.insideUnitCircle * 0.5f;
+            orb.transform.position += (Vector3)randomOffset;
+
+            // Настраиваем значение опыта
+            ExperienceOrb experienceOrb = orb.GetComponent<ExperienceOrb>();
+            if (experienceOrb != null)
+            {
+                experienceOrb.experienceValue = experiencePerOrb;
+            }
+        }
     }
 }
