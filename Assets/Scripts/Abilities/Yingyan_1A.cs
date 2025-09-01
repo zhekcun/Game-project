@@ -18,10 +18,9 @@ public class Yingyan_1A : MonoBehaviour
     private float[] angles = new float[2];
     private float nextFireTime;
 
-    void Start()
+    public void Start()
     {
         player = GameObject.FindGameObjectWithTag("Player").transform;
-
         // Создаем два орбитальных шара
         for (int i = 0; i < 2; i++)
         {
@@ -33,11 +32,14 @@ public class Yingyan_1A : MonoBehaviour
         }
     }
 
-    void Update()
+    void LateUpdate()
     {
-        UpdateOrbits();
+        UpdateOrbits();        
+    }
 
-        if (Time.time >= nextFireTime)
+    private void Update()
+    {
+        if (Time.time >= nextFireTime && projectilePrefab != null)
         {
             FireProjectiles();
             nextFireTime = Time.time + 1f / fireRate;

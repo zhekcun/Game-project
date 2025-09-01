@@ -845,9 +845,33 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4453589167314209867, guid: 2a071f636a1a01243bb30bfb3c74e744, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8222982023502442748, guid: 2a071f636a1a01243bb30bfb3c74e744, type: 3}
       propertyPath: m_Name
       value: Player (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 9021184312782405009, guid: 2a071f636a1a01243bb30bfb3c74e744, type: 3}
+      propertyPath: yingyanScript_1A
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 9021184312782405009, guid: 2a071f636a1a01243bb30bfb3c74e744, type: 3}
+      propertyPath: yinYangBallActivate
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9021184312782405009, guid: 2a071f636a1a01243bb30bfb3c74e744, type: 3}
+      propertyPath: yinYangBallPrefab_1A
+      value: 
+      objectReference: {fileID: 6390075365946444225, guid: bca571877d6efb54d83897ec9dcd1927, type: 3}
+    - target: {fileID: 9021184312782405009, guid: 2a071f636a1a01243bb30bfb3c74e744, type: 3}
+      propertyPath: yinYangBallActivate_1A
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9021184312782405009, guid: 2a071f636a1a01243bb30bfb3c74e744, type: 3}
+      propertyPath: yingyanScriptPrefab_1A
+      value: 
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

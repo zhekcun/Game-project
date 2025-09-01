@@ -48,7 +48,6 @@ GameObject:
   - component: {fileID: 4453589167314209867}
   - component: {fileID: 2965443719467629066}
   - component: {fileID: 9021184312782405009}
-  - component: {fileID: 249656522445080710}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -375,22 +374,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   yinYangBallPrefab: {fileID: 5005553568060275331, guid: f88dcdea5f57f854f8aafe546404b1f3, type: 3}
   yinYangBallActivate: 0
---- !u!114 &249656522445080710
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8222982023502442748}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8330e049f0f44f14e99ef92df1d52280, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  ballSprite: {fileID: 2963461606028831055, guid: d8da6589fd1fd0f49971197b0b695648, type: 3}
-  orbitalRadius: 1
-  orbitalSpeed: 100
-  projectilePrefab: {fileID: 3564493684415498504, guid: fafbb378cca63284fbe777ffd5373afe, type: 3}
-  orbitCenterOffset: {x: 0, y: 0}
-  fireRate: 1
-  spreadAngle: 1
+  yinYangBallPrefab_1A: {fileID: 0}
+  yinYangBallActivate_1A: 1
