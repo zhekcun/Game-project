@@ -7,7 +7,7 @@ public class Yingyan_1 : MonoBehaviour
     [Header("Orbital Settings")]
     public float orbitalRadius = 1.3f;        // Радиус орбиты
     public float orbitalSpeed = 50f;       // Скорость вращения
-    public Vector2 orbitCenterOffset = new Vector2(0, 0.5f); // Смещение центра вращения
+    public Vector2 orbitCenterOffset = new Vector2(0, 0.0f); // Смещение центра вращения
 
     [Header("Combat Settings")]
     public GameObject homingProjectilePrefab;  // Префаб самонаводящегося снаряда

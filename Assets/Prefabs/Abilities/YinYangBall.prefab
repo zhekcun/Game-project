@@ -162,7 +162,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   orbitalRadius: 1
   orbitalSpeed: 100
-  orbitCenterOffset: {x: 0, y: 0.5}
+  orbitCenterOffset: {x: 0, y: 0}
   homingProjectilePrefab: {fileID: 8642876139250440608, guid: 087290d11b45dcf4d81d8b4ddd5294c9, type: 3}
   firePoint: {fileID: 925850578963243170}
   attackRange: 10
