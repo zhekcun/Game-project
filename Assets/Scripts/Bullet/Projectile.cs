@@ -4,7 +4,7 @@ public class Projectile : MonoBehaviour
 {
     [Header("Projectile Settings")]
     public float speed = 10f;
-    public int damage = 10;
+    public float damage = 10f;
     public float lifetime = 3f;
 
     private Vector2 direction;

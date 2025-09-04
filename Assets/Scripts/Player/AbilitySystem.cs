@@ -11,29 +11,30 @@ public class AbilitySystem : MonoBehaviour
     public GameObject yinYangBallPrefab_1A;
     public bool yinYangBallActivate_1A = true;
 
+    [Header("YinYang Ball Ability 2A")]
+    public GameObject yinYangBallPrefab_2A;
+    public bool yinYangBallActivate_2A = true;
+
+    [Header("YinYang Ball Ability 1B")]
+    public GameObject yinYangBallPrefab_1B;
+    public bool yinYangBallActivate_1B = true;
+
     private GameObject currentYinYangBall;
     void Start()
     {
-        //if (yinYangBallPrefab_1A != null) 
-        //{
-        //    yingyanScript_1A = yinYangBallPrefab_1A.GetComponent<Yingyan_1A>();
-        //    yinYangBallPrefab_1A.SetActive(false);
-        //}
-
         if (yinYangBallActivate)
             currentYinYangBall = Instantiate(yinYangBallPrefab, transform.position, Quaternion.identity);
         else if (yinYangBallActivate_1A)
+        {            
+            currentYinYangBall = Instantiate(yinYangBallPrefab_1A, transform.position, Quaternion.identity);          
+        }else if (yinYangBallActivate_2A)
         {
-            //currentYinYangBall = Instantiate(yinYangBallPrefab_1A);
-            currentYinYangBall = Instantiate(yinYangBallPrefab_1A, transform.position, Quaternion.identity);
-            //Yingyan_1A yingyanScript_1A = currentYinYangBall.GetComponent<Yingyan_1A>();
-            //yingyanScript_1A.Initialize();
-
-            //GameObject yingyan_1A = new GameObject($"YinYang_1A");
-            //Yingyan_1A yingyanScript_1A = yingyan_1A.AddComponent<Yingyan_1A>();
-            //yingyanScript_1A = yingyanScriptPrefab_1A;
-            //yinYangBallPrefab_1A.SetActive(true);
+            currentYinYangBall = Instantiate(yinYangBallPrefab_2A, transform.position, Quaternion.identity);
         }
-            
+        else if (yinYangBallActivate_1B)
+        {
+            currentYinYangBall = Instantiate(yinYangBallPrefab_1B, transform.position, Quaternion.identity);
+        }
+
     }
 }

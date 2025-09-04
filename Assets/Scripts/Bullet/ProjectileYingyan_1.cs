@@ -12,7 +12,7 @@ public class ProjectileYingyan_1 : MonoBehaviour
     public float maxHomingSpeed = 20f;      // Максимальная скорость самонаведения
     public float rotationSpeed = 200f;      // Скорость поворота к цели
     public float detectionRadius = 10f;     // Радиус обнаружения целей
-    public int damage = 15;                 // Урон снаряда
+    public float damage = 15f;                 // Урон снаряда
 
     [Header("References")]
     public Transform player;                // Ссылка на игрока

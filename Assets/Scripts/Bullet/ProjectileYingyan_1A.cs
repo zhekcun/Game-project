@@ -11,7 +11,7 @@ public class ProjectileYingyan_1A : MonoBehaviour
     [Header("Phase 2: Mouse Direction")]
     public float accelerationRate = 8f;
     public float maxSpeed = 20f;
-    public int damage = 15;
+    public float damage = 15f;
     public float lifetime = 6f;
     private enum ProjectilePhase { Launching, ToMouse }
     private ProjectilePhase currentPhase = ProjectilePhase.Launching;

@@ -3,7 +3,7 @@ using UnityEngine;
 public class EnemyHealth : MonoBehaviour
 {
     [Header("Health Settings")]
-    public int maxHealth = 30;
+    public float maxHealth = 30;
     public GameObject deathEffect;
 
     [Header("Experience Settings")]
@@ -12,14 +12,14 @@ public class EnemyHealth : MonoBehaviour
     public int maxOrbs = 1; // Максимальное количество сфер опыта
     public int experiencePerOrb = 10; // Опыт за одну сферу
 
-    private int currentHealth;
+    private float currentHealth;
 
     void Start()
     {
         currentHealth = maxHealth;
     }
 
-    public void TakeDamage(int damage)
+    public void TakeDamage(float damage)
     {
         currentHealth -= damage;
 
