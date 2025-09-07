@@ -58,7 +58,7 @@ public class Yingyan_1B : MonoBehaviour
     void OnDestroy()
     {
         // ”ничтожаем созданные орбы при уничтожении способности
-        for (int i = 0; i < 2; i++)
+        for (int i = 0; i < 3; i++)
         {
             if (orbs[i] != null)
             {

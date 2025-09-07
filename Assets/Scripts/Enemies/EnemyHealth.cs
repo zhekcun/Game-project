@@ -28,6 +28,10 @@ public class EnemyHealth : MonoBehaviour
             Die();
         }
     }
+    public float GetHealth()
+    { 
+        return currentHealth;
+    }
 
     void Die()
     {

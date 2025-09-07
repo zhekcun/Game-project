@@ -5,6 +5,13 @@ public class YinangBall_2B : MonoBehaviour
 {
     [SerializeField] private float damage = 10f;
     private HashSet<Collider2D> damagedEnemies = new HashSet<Collider2D>();
+    private int orbIndex;
+
+    public int OrbIndex
+    {
+        get { return orbIndex; }
+        set { orbIndex = value; }
+    }
 
     private void OnTriggerEnter2D(Collider2D other)
     {
