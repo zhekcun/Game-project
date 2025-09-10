@@ -24,7 +24,7 @@ public class ReimuSigil : MonoBehaviour
     }
     private void Update()
     {
-        transform.position = player.position;
+        //transform.position = player.position;
     }
     private IEnumerator ShootRoutine()
     {

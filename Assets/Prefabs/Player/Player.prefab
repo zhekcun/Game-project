@@ -172,12 +172,12 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: -0.38634202, y: 1.0046998}
-      - {x: -0.37568092, y: 0.38769117}
-      - {x: -0.23206049, y: 0.18345279}
-      - {x: 0.22125849, y: 0.18210104}
-      - {x: 0.37633413, y: 0.38675618}
-      - {x: 0.38009587, y: 1.013031}
+    - - {x: -0.39528838, y: 0.41125754}
+      - {x: -0.32200265, y: -0.29223278}
+      - {x: -0.220132, y: -0.41595387}
+      - {x: 0.21915388, y: -0.41692743}
+      - {x: 0.34651294, y: -0.24247164}
+      - {x: 0.38904226, y: 0.41660658}
   m_UseDelaunayMesh: 0
 --- !u!114 &7604259491724148576
 MonoBehaviour:
@@ -330,7 +330,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8222982023502442748}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 62e83c5e560b227459d4c96fe65ab699, type: 3}
   m_Name: 
@@ -374,5 +374,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   yinYangBallPrefab: {fileID: 5005553568060275331, guid: f88dcdea5f57f854f8aafe546404b1f3, type: 3}
   yinYangBallActivate: 0
-  yinYangBallPrefab_1A: {fileID: 0}
-  yinYangBallActivate_1A: 1
+  yinYangBallPrefab_1A: {fileID: 6390075365946444225, guid: bca571877d6efb54d83897ec9dcd1927, type: 3}
+  yinYangBallActivate_1A: 0
+  yinYangBallPrefab_2A: {fileID: 7217810165688753187, guid: 60cd7fff7536a6141b608c848ef419da, type: 3}
+  yinYangBallActivate_2A: 0
+  yinYangBallPrefab_1B: {fileID: 8627726334625920307, guid: 0b3dd19f619e8c24da1a98d93298a8db, type: 3}
+  yinYangBallActivate_1B: 0
+  yinYangBallPrefab_2B: {fileID: 1398818488791757081, guid: 7fa7aa2ce9bdb2a4780d1963fdaee346, type: 3}
+  yinYangBallActivate_2B: 0
+  reimuSigillPrefab: {fileID: 8733645938917866271, guid: fb6b65634ed73f740b15eb9b38f210de, type: 3}
+  reimuSigillActivate: 0
+  reimuSigillPrefab_A1: {fileID: 8733645938917866271, guid: 6b3a99610ab098742b747ac33bee5e4a, type: 3}
+  reimuSigillActivate_A1: 0
+  reimuSigillPrefab_A2: {fileID: 8733645938917866271, guid: aac37f6b072229847af61c1b05a6925d, type: 3}
+  reimuSigillActivate_A2: 0
+  reimuSigillPrefab_B1: {fileID: 8733645938917866271, guid: abbc874bc7eb0774d8f2491dcd38452d, type: 3}
+  reimuSigillActivate_B1: 0
+  reimuSigillPrefab_B2: {fileID: 8733645938917866271, guid: 3eb63478bca260542a66e4e88c81bd96, type: 3}
+  reimuSigillActivate_B2: 1

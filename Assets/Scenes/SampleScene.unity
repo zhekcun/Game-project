@@ -565,6 +565,93 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f4bf93f390b6cb443859cf4b73b80ae8, type: 3}
+--- !u!1 &1403169484
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1403169486}
+  - component: {fileID: 1403169485}
+  m_Layer: 0
+  m_Name: barrier
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!212 &1403169485
+SpriteRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1403169484}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 16
+  m_Sprite: {fileID: -3470428266568271682, guid: dce319d78e9dd6b43a59fc3dd701ea3f, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 0.5625, y: 0.8125}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 1
+  m_MaskInteraction: 0
+  m_SpriteSortPoint: 0
+--- !u!4 &1403169486
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1403169484}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.557, y: -0.415, z: 0}
+  m_LocalScale: {x: 1.5765586, y: 1.0927694, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1404011323
 GameObject:
   m_ObjectHideFlags: 0
@@ -852,69 +939,41 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 4453589167314209867, guid: 2a071f636a1a01243bb30bfb3c74e744, type: 3}
-      propertyPath: m_Enabled
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 8222982023502442748, guid: 2a071f636a1a01243bb30bfb3c74e744, type: 3}
       propertyPath: m_Name
       value: Player (1)
       objectReference: {fileID: 0}
     - target: {fileID: 9021184312782405009, guid: 2a071f636a1a01243bb30bfb3c74e744, type: 3}
-      propertyPath: yingyanScript_1A
+      propertyPath: barrierlPrefab
       value: 
+      objectReference: {fileID: 6604055452825404138, guid: 9bb137eadf7ec40488b1d78bb59c1f11, type: 3}
+    - target: {fileID: 9021184312782405009, guid: 2a071f636a1a01243bb30bfb3c74e744, type: 3}
+      propertyPath: barrierActivate
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 9021184312782405009, guid: 2a071f636a1a01243bb30bfb3c74e744, type: 3}
-      propertyPath: reimuSigillPrefab
-      value: 
-      objectReference: {fileID: 8733645938917866271, guid: fb6b65634ed73f740b15eb9b38f210de, type: 3}
+      propertyPath: barrierActivate_A1
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9021184312782405009, guid: 2a071f636a1a01243bb30bfb3c74e744, type: 3}
+      propertyPath: barrierActivate_A2
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9021184312782405009, guid: 2a071f636a1a01243bb30bfb3c74e744, type: 3}
+      propertyPath: barrierActivate_B1
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9021184312782405009, guid: 2a071f636a1a01243bb30bfb3c74e744, type: 3}
+      propertyPath: barrierActivate_B2
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 9021184312782405009, guid: 2a071f636a1a01243bb30bfb3c74e744, type: 3}
       propertyPath: reimuSigillActivate
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9021184312782405009, guid: 2a071f636a1a01243bb30bfb3c74e744, type: 3}
-      propertyPath: yinYangBallActivate
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 9021184312782405009, guid: 2a071f636a1a01243bb30bfb3c74e744, type: 3}
-      propertyPath: reimuSigillPrefab_A1
-      value: 
-      objectReference: {fileID: 8733645938917866271, guid: 6b3a99610ab098742b747ac33bee5e4a, type: 3}
-    - target: {fileID: 9021184312782405009, guid: 2a071f636a1a01243bb30bfb3c74e744, type: 3}
-      propertyPath: reimuSigillPrefab_A2
-      value: 
-      objectReference: {fileID: 8733645938917866271, guid: aac37f6b072229847af61c1b05a6925d, type: 3}
-    - target: {fileID: 9021184312782405009, guid: 2a071f636a1a01243bb30bfb3c74e744, type: 3}
-      propertyPath: reimuSigillPrefab_B1
-      value: 
-      objectReference: {fileID: 8733645938917866271, guid: abbc874bc7eb0774d8f2491dcd38452d, type: 3}
-    - target: {fileID: 9021184312782405009, guid: 2a071f636a1a01243bb30bfb3c74e744, type: 3}
-      propertyPath: reimuSigillPrefab_B2
-      value: 
-      objectReference: {fileID: 8733645938917866271, guid: 3eb63478bca260542a66e4e88c81bd96, type: 3}
-    - target: {fileID: 9021184312782405009, guid: 2a071f636a1a01243bb30bfb3c74e744, type: 3}
-      propertyPath: yinYangBallPrefab_1A
-      value: 
-      objectReference: {fileID: 6390075365946444225, guid: bca571877d6efb54d83897ec9dcd1927, type: 3}
-    - target: {fileID: 9021184312782405009, guid: 2a071f636a1a01243bb30bfb3c74e744, type: 3}
-      propertyPath: yinYangBallPrefab_1B
-      value: 
-      objectReference: {fileID: 8627726334625920307, guid: 0b3dd19f619e8c24da1a98d93298a8db, type: 3}
-    - target: {fileID: 9021184312782405009, guid: 2a071f636a1a01243bb30bfb3c74e744, type: 3}
-      propertyPath: yinYangBallPrefab_2A
-      value: 
-      objectReference: {fileID: 7217810165688753187, guid: 60cd7fff7536a6141b608c848ef419da, type: 3}
-    - target: {fileID: 9021184312782405009, guid: 2a071f636a1a01243bb30bfb3c74e744, type: 3}
-      propertyPath: yinYangBallPrefab_2B
-      value: 
-      objectReference: {fileID: 1398818488791757081, guid: 7fa7aa2ce9bdb2a4780d1963fdaee346, type: 3}
-    - target: {fileID: 9021184312782405009, guid: 2a071f636a1a01243bb30bfb3c74e744, type: 3}
-      propertyPath: reimuSigillActivate_A1
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 9021184312782405009, guid: 2a071f636a1a01243bb30bfb3c74e744, type: 3}
       propertyPath: reimuSigillActivate_A2
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 9021184312782405009, guid: 2a071f636a1a01243bb30bfb3c74e744, type: 3}
       propertyPath: reimuSigillActivate_B1
@@ -922,27 +981,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9021184312782405009, guid: 2a071f636a1a01243bb30bfb3c74e744, type: 3}
       propertyPath: reimuSigillActivate_B2
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 9021184312782405009, guid: 2a071f636a1a01243bb30bfb3c74e744, type: 3}
-      propertyPath: yinYangBallActivate_1A
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 9021184312782405009, guid: 2a071f636a1a01243bb30bfb3c74e744, type: 3}
-      propertyPath: yinYangBallActivate_1B
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9021184312782405009, guid: 2a071f636a1a01243bb30bfb3c74e744, type: 3}
       propertyPath: yinYangBallActivate_2A
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 9021184312782405009, guid: 2a071f636a1a01243bb30bfb3c74e744, type: 3}
-      propertyPath: yinYangBallActivate_2B
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 9021184312782405009, guid: 2a071f636a1a01243bb30bfb3c74e744, type: 3}
-      propertyPath: yingyanScriptPrefab_1A
-      value: 
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1195,3 +1238,4 @@ SceneRoots:
   - {fileID: 8826567685892662811}
   - {fileID: 131444245}
   - {fileID: 6039919282859988784}
+  - {fileID: 1403169486}
