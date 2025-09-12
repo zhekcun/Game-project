@@ -9,6 +9,7 @@ public class PlayerHealth : MonoBehaviour
     public float flashSpeed = 0.1f;
     public Color flashColor = new Color(1f, 0f, 0f, 0.5f);
 
+    private bool barrierBlockDamage = false;
     private int currentHealth;
     private bool isInvincible = false;
     private SpriteRenderer spriteRenderer;
@@ -75,6 +76,12 @@ public class PlayerHealth : MonoBehaviour
         }
 
         isInvincible = false;
+    }
+
+    private void BarrierBlockDamage()
+    {
+        if (!barrierBlockDamage)
+            barrierBlockDamage = true;
     }
 
     private void Die()

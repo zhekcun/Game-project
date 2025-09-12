@@ -69,14 +69,14 @@ public class Barrier : MonoBehaviour
 
     private void ApplyEnemyRepulsion(GameObject enemy)
     {
-        EnemyController enemyController = enemy.GetComponent<EnemyController>();
-        if (enemyController != null)
+        BaseEnemy baseEnemy = enemy.GetComponent<BaseEnemy>();
+        if (baseEnemy != null)
         {
             Vector2 direction = (enemy.transform.position - transform.position).normalized;
             // ƒобавл€ем немного случайности дл€ естественности
             direction = Quaternion.Euler(0, 0, Random.Range(-20f, 20f)) * direction;
 
-            enemyController.ApplyRepulsion(direction, repulsionForce, repulsionDuration);
+            baseEnemy.ApplyRepulsion(direction, repulsionForce, repulsionDuration);
         }
     }
     private IEnumerator RepelEnemyOverTime(GameObject enemy)

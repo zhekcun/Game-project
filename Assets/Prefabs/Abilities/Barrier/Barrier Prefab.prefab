@@ -75,7 +75,7 @@ MonoBehaviour:
   enemyLayerMask:
     serializedVersion: 2
     m_Bits: 128
-  enableDamage: 1
+  enableDamage: 0
   damageAmount: 10
   repulsionEffectPrefab: {fileID: 0}
   repulsionSound: {fileID: 0}

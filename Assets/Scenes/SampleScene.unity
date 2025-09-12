@@ -563,7 +563,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8328557194881848421, guid: f4bf93f390b6cb443859cf4b73b80ae8, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
   m_SourcePrefab: {fileID: 100100000, guid: f4bf93f390b6cb443859cf4b73b80ae8, type: 3}
 --- !u!1 &1403169484
 GameObject:
@@ -949,8 +952,12 @@ PrefabInstance:
       objectReference: {fileID: 6604055452825404138, guid: 9bb137eadf7ec40488b1d78bb59c1f11, type: 3}
     - target: {fileID: 9021184312782405009, guid: 2a071f636a1a01243bb30bfb3c74e744, type: 3}
       propertyPath: barrierActivate
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 9021184312782405009, guid: 2a071f636a1a01243bb30bfb3c74e744, type: 3}
+      propertyPath: barrierlPrefab_B1
+      value: 
+      objectReference: {fileID: 3071657406872268568, guid: a36d1929e133301419b3dfd0920d6cb4, type: 3}
     - target: {fileID: 9021184312782405009, guid: 2a071f636a1a01243bb30bfb3c74e744, type: 3}
       propertyPath: barrierActivate_A1
       value: 0
@@ -961,7 +968,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9021184312782405009, guid: 2a071f636a1a01243bb30bfb3c74e744, type: 3}
       propertyPath: barrierActivate_B1
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 9021184312782405009, guid: 2a071f636a1a01243bb30bfb3c74e744, type: 3}
       propertyPath: barrierActivate_B2
@@ -973,7 +980,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9021184312782405009, guid: 2a071f636a1a01243bb30bfb3c74e744, type: 3}
       propertyPath: reimuSigillActivate_A2
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9021184312782405009, guid: 2a071f636a1a01243bb30bfb3c74e744, type: 3}
       propertyPath: reimuSigillActivate_B1
@@ -985,7 +992,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9021184312782405009, guid: 2a071f636a1a01243bb30bfb3c74e744, type: 3}
       propertyPath: yinYangBallActivate_2A
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

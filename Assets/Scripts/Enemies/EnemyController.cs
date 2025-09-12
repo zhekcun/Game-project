@@ -3,40 +3,22 @@ using System.Collections;
 public class EnemyController : BaseEnemy
 {
     [Header("Movement Settings")]
-    [SerializeField] private float moveSpeed = 3f;
 
-    private Transform playerTarget;
     private EnemyCrowdingAvoidance crowdingAvoidance; //отталкивание
 
     [Header("Combat Settings")]
     public int damage = 10;
 
     private PlayerHealth playerHealth;
-    private Rigidbody2D rb;
-    private Vector2 movementVelocity;
 
     void Start()
-    {
-        rb = GetComponent<Rigidbody2D>();
-        rb.interpolation = RigidbodyInterpolation2D.Interpolate;
-        // Находим игрока по тегу
-        playerTarget = GameObject.FindGameObjectWithTag("Player").transform;        
-        //
-        playerHealth = playerTarget.GetComponent<PlayerHealth>();
+    {      
+        playerHealth = playerTarget.GetComponent<PlayerHealth>();//hp
 
         crowdingAvoidance = GetComponent<EnemyCrowdingAvoidance>(); //отталкивание
     }
 
-    void Update()
-    {
-        CalculateMovement();
-    }
-
-    private void FixedUpdate()
-    {
-        rb.MovePosition(rb.position + movementVelocity);
-    }
-    private void CalculateMovement()
+    protected override void CalculateMovement()
     {
         if (playerTarget == null) return;
 
@@ -60,34 +42,6 @@ public class EnemyController : BaseEnemy
             Attack();
         }
     }
-
-    // Метод для обработки отталкивания от игрока
-    public override void ApplyRepulsion(Vector2 direction, float force, float duration)
-    {
-        StartCoroutine(RepulsionEffect(direction, force, duration));
-    }
-
-    private IEnumerator RepulsionEffect(Vector2 direction, float force, float duration)
-    {
-        float elapsedTime = 0f;
-        Vector2 originalVelocity = movementVelocity;
-
-        while (elapsedTime < duration)
-        {
-            elapsedTime += Time.deltaTime;
-            float t = elapsedTime / duration;
-            float forceMultiplier = Mathf.Lerp(force, 0f, t);
-
-            // Добавляем силу отталкивания к основному движению
-            movementVelocity = originalVelocity + direction * forceMultiplier * Time.fixedDeltaTime;
-
-            yield return null;
-        }
-
-        // Возвращаем к нормальному движению
-        movementVelocity = originalVelocity;
-    }
-
     void HandleRotation()
     {
         if (playerTarget != null)
