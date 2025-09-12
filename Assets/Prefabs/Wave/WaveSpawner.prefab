@@ -1,0 +1,70 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &4446692092140096256
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3659518903343523635}
+  - component: {fileID: 3003875109660172993}
+  m_Layer: 0
+  m_Name: WaveSpawner
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3659518903343523635
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4446692092140096256}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.41654, y: -1.45654, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &3003875109660172993
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4446692092140096256}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5cdb258074d57ed49ac9a29d79144639, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  waveSettings:
+  - waveNumber: 1
+    spawnInterval: 3
+    enemySpawnChances:
+    - enemyPrefab: {fileID: 6461031146731215511, guid: 920250420e8a45644b707b4b5282b0a8, type: 3}
+      baseWeight: 10
+    - enemyPrefab: {fileID: 6959158060718408376, guid: f4bf93f390b6cb443859cf4b73b80ae8, type: 3}
+      baseWeight: 15
+    startingWeight: 20
+    weightIncreasePerSecond: 2
+    stopSpawnAtSecond: 50
+  - waveNumber: 2
+    spawnInterval: 1
+    enemySpawnChances:
+    - enemyPrefab: {fileID: 6461031146731215511, guid: 920250420e8a45644b707b4b5282b0a8, type: 3}
+      baseWeight: 10
+    - enemyPrefab: {fileID: 6959158060718408376, guid: f4bf93f390b6cb443859cf4b73b80ae8, type: 3}
+      baseWeight: 15
+    startingWeight: 50
+    weightIncreasePerSecond: 4
+    stopSpawnAtSecond: 50
+  waveDuration: 60
+  timeBetweenWaves: 0
+  spawnRadius: 15

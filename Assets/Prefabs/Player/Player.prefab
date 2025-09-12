@@ -46,6 +46,8 @@ GameObject:
   - component: {fileID: 5790225301322252758}
   - component: {fileID: 1843990680367132844}
   - component: {fileID: 4453589167314209867}
+  - component: {fileID: 2965443719467629066}
+  - component: {fileID: 9021184312782405009}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -161,7 +163,7 @@ PolygonCollider2D:
   m_Offset: {x: 0, y: 0}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: -0.23076925}
+    pivot: {x: 0.5, y: 0.5}
     oldSize: {x: 0.75, y: 0.8125}
     newSize: {x: 0.16, y: 0.16}
     adaptiveTilingThreshold: 0.5
@@ -170,12 +172,12 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: -0.38634202, y: 1.0046998}
-      - {x: -0.37568092, y: 0.38769117}
-      - {x: -0.23206049, y: 0.18345279}
-      - {x: 0.22125849, y: 0.18210104}
-      - {x: 0.37633413, y: 0.38675618}
-      - {x: 0.38009587, y: 1.013031}
+    - - {x: -0.39528838, y: 0.41125754}
+      - {x: -0.32200265, y: -0.29223278}
+      - {x: -0.220132, y: -0.41595387}
+      - {x: 0.21915388, y: -0.41692743}
+      - {x: 0.34651294, y: -0.24247164}
+      - {x: 0.38904226, y: 0.41660658}
   m_UseDelaunayMesh: 0
 --- !u!114 &7604259491724148576
 MonoBehaviour:
@@ -282,6 +284,10 @@ MonoBehaviour:
       m_Calls: []
     m_ActionId: 286abd3d-76d6-4b6f-8a28-1176b3f8c45c
     m_ActionName: 'Player/Fire[/Mouse/leftButton]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 4e487121-ec0e-4ea0-bc72-c0bf650a75ad
+    m_ActionName: 'Player/MouseCursor[/Mouse/position]'
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: 
   m_DefaultActionMap: Player
@@ -299,7 +305,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3d53605e15d87f14b855b66c5987325d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  moveSpeed: 5
+  moveSpeed: 7
   acceleration: 100
   deceleration: 100
 --- !u!114 &1843990680367132844
@@ -324,7 +330,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8222982023502442748}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 62e83c5e560b227459d4c96fe65ab699, type: 3}
   m_Name: 
@@ -333,3 +339,56 @@ MonoBehaviour:
   invincibilityDuration: 1.5
   flashSpeed: 0.1
   flashColor: {r: 1, g: 0, b: 0.026157856, a: 0.5}
+--- !u!114 &2965443719467629066
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8222982023502442748}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2b23cb1c081bc8843bdc942dc445314f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  currentLevel: 1
+  currentExperience: 0
+  experienceToNextLevel: 
+  experienceSlider: {fileID: 0}
+  levelText: {fileID: 0}
+  experienceText: {fileID: 0}
+  onLevelUp:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!114 &9021184312782405009
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8222982023502442748}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a81fa1e5214771247aa3ebdcb2df8303, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  yinYangBallPrefab: {fileID: 5005553568060275331, guid: f88dcdea5f57f854f8aafe546404b1f3, type: 3}
+  yinYangBallActivate: 0
+  yinYangBallPrefab_1A: {fileID: 6390075365946444225, guid: bca571877d6efb54d83897ec9dcd1927, type: 3}
+  yinYangBallActivate_1A: 0
+  yinYangBallPrefab_2A: {fileID: 7217810165688753187, guid: 60cd7fff7536a6141b608c848ef419da, type: 3}
+  yinYangBallActivate_2A: 0
+  yinYangBallPrefab_1B: {fileID: 8627726334625920307, guid: 0b3dd19f619e8c24da1a98d93298a8db, type: 3}
+  yinYangBallActivate_1B: 0
+  yinYangBallPrefab_2B: {fileID: 1398818488791757081, guid: 7fa7aa2ce9bdb2a4780d1963fdaee346, type: 3}
+  yinYangBallActivate_2B: 0
+  reimuSigillPrefab: {fileID: 8733645938917866271, guid: fb6b65634ed73f740b15eb9b38f210de, type: 3}
+  reimuSigillActivate: 0
+  reimuSigillPrefab_A1: {fileID: 8733645938917866271, guid: 6b3a99610ab098742b747ac33bee5e4a, type: 3}
+  reimuSigillActivate_A1: 0
+  reimuSigillPrefab_A2: {fileID: 8733645938917866271, guid: aac37f6b072229847af61c1b05a6925d, type: 3}
+  reimuSigillActivate_A2: 0
+  reimuSigillPrefab_B1: {fileID: 8733645938917866271, guid: abbc874bc7eb0774d8f2491dcd38452d, type: 3}
+  reimuSigillActivate_B1: 0
+  reimuSigillPrefab_B2: {fileID: 8733645938917866271, guid: 3eb63478bca260542a66e4e88c81bd96, type: 3}
+  reimuSigillActivate_B2: 1

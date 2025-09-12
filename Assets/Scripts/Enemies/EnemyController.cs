@@ -1,11 +1,10 @@
 using UnityEngine;
-
-public class EnemyController : MonoBehaviour
+using System.Collections;
+public class EnemyController : BaseEnemy
 {
     [Header("Movement Settings")]
-    [SerializeField] private float moveSpeed = 3f;
 
-    private Transform playerTarget;
+    private EnemyCrowdingAvoidance crowdingAvoidance; //отталкивание
 
     [Header("Combat Settings")]
     public int damage = 10;
@@ -13,36 +12,43 @@ public class EnemyController : MonoBehaviour
     private PlayerHealth playerHealth;
 
     void Start()
-    {    
-        // Находим игрока по тегу
-        playerTarget = GameObject.FindGameObjectWithTag("Player").transform;        
-        //
-        playerHealth = playerTarget.GetComponent<PlayerHealth>();
+    {      
+        playerHealth = playerTarget.GetComponent<PlayerHealth>();//hp
+
+        crowdingAvoidance = GetComponent<EnemyCrowdingAvoidance>(); //отталкивание
     }
 
-    void Update()
+    protected override void CalculateMovement()
     {
         if (playerTarget == null) return;
-        // Рассчитываем направление к игроку
-        Vector3 direction = playerTarget.position - transform.position;
-        direction.Normalize();
 
-        // Двигаем врага
-        transform.position += direction * moveSpeed * Time.deltaTime;
+        // Вычисляем основное движение к игроку
+        Vector2 directionToPlayer = (playerTarget.position - transform.position).normalized;
+        Vector2 movement = directionToPlayer * moveSpeed * Time.fixedDeltaTime;
 
-        // Поворот в сторону движения (опционально)
-        //if (direction != Vector3.zero)
-        //{
-        //    float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
-        //    transform.rotation = Quaternion.AngleAxis(angle, Vector3.forward);
-        //}
+        // Добавляем избегание скручивания, если компонент существует
+        if (crowdingAvoidance != null)
+        {
+            Vector2 avoidanceVelocity = crowdingAvoidance.GetAvoidanceVelocity() * Time.fixedDeltaTime;
+            movement += avoidanceVelocity;
+        }
+
+        movementVelocity = movement;
     }
-
     void OnTriggerStay2D(Collider2D other)
     {
         if (other.CompareTag("Player") && playerHealth != null)
         {
             Attack();
+        }
+    }
+    void HandleRotation()
+    {
+        if (playerTarget != null)
+        {
+            Vector2 direction = (playerTarget.position - transform.position).normalized;
+            float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+            transform.rotation = Quaternion.AngleAxis(angle, Vector3.forward);
         }
     }
 
