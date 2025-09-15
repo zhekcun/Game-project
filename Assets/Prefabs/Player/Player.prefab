@@ -48,6 +48,7 @@ GameObject:
   - component: {fileID: 4453589167314209867}
   - component: {fileID: 2965443719467629066}
   - component: {fileID: 9021184312782405009}
+  - component: {fileID: 3084658704002391272}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -133,7 +134,7 @@ PolygonCollider2D:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8222982023502442748}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Density: 1
   m_Material: {fileID: 0}
@@ -391,4 +392,50 @@ MonoBehaviour:
   reimuSigillPrefab_B1: {fileID: 8733645938917866271, guid: abbc874bc7eb0774d8f2491dcd38452d, type: 3}
   reimuSigillActivate_B1: 0
   reimuSigillPrefab_B2: {fileID: 8733645938917866271, guid: 3eb63478bca260542a66e4e88c81bd96, type: 3}
-  reimuSigillActivate_B2: 1
+  reimuSigillActivate_B2: 0
+  barrierlPrefab: {fileID: 6604055452825404138, guid: 9bb137eadf7ec40488b1d78bb59c1f11, type: 3}
+  barrierActivate: 0
+  barrierlPrefab_A1: {fileID: 0}
+  barrierActivate_A1: 0
+  barrierlPrefab_A2: {fileID: 0}
+  barrierActivate_A2: 0
+  barrierlPrefab_B1: {fileID: 3071657406872268568, guid: a36d1929e133301419b3dfd0920d6cb4, type: 3}
+  barrierActivate_B1: 1
+  barrierlPrefab_B2: {fileID: 0}
+  barrierActivate_B2: 0
+--- !u!58 &3084658704002391272
+CircleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8222982023502442748}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_Radius: 0.15
