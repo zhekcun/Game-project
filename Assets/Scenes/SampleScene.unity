@@ -198,6 +198,50 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &461357349
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 461357351}
+  - component: {fileID: 461357350}
+  m_Layer: 0
+  m_Name: GameManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &461357350
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 461357349}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 094c68673d738324cb7d625be8705e3b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!4 &461357351
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 461357349}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 2.76221, y: 1.81156, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &590750187
 GameObject:
   m_ObjectHideFlags: 0
@@ -979,8 +1023,12 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9021184312782405009, guid: 2a071f636a1a01243bb30bfb3c74e744, type: 3}
-      propertyPath: reimuSigillActivate_A2
+      propertyPath: yinYangBallActivate
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9021184312782405009, guid: 2a071f636a1a01243bb30bfb3c74e744, type: 3}
+      propertyPath: reimuSigillActivate_A2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 9021184312782405009, guid: 2a071f636a1a01243bb30bfb3c74e744, type: 3}
       propertyPath: reimuSigillActivate_B1
@@ -992,7 +1040,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9021184312782405009, guid: 2a071f636a1a01243bb30bfb3c74e744, type: 3}
       propertyPath: yinYangBallActivate_2A
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1246,3 +1294,4 @@ SceneRoots:
   - {fileID: 131444245}
   - {fileID: 6039919282859988784}
   - {fileID: 1403169486}
+  - {fileID: 461357351}

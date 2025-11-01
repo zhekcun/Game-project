@@ -1,0 +1,34 @@
+{
+    "name": "InputGameManager",
+    "maps": [
+        {
+            "name": "System",
+            "id": "fa3c9c3a-8f27-41d1-9126-3fbc5806d9cf",
+            "actions": [
+                {
+                    "name": "Pause",
+                    "type": "Button",
+                    "id": "b3cb985f-5848-42a8-ac25-e73f12a0b42a",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "b8e2457d-a556-4cea-8a46-94382dc66684",
+                    "path": "<Keyboard>/escape",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Pause",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
+        }
+    ],
+    "controlSchemes": []
+}
