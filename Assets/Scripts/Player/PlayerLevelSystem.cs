@@ -1,5 +1,9 @@
+using Assets.Scripts.Cards;
+using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class PlayerLevelSystem : MonoBehaviour
@@ -14,8 +18,9 @@ public class PlayerLevelSystem : MonoBehaviour
     public Text levelText;
     public Text experienceText;
 
-    [Header("Events")]
-    public UnityEvent onLevelUp; // Событие при повышении уровня
+    [Header("LevelUp Settings")]
+    public GameObject levelUpCanvas;
+    public LevelUpUI levelUpUI;
 
     void Start()
     {
@@ -62,13 +67,19 @@ public class PlayerLevelSystem : MonoBehaviour
         currentExperience -= experienceToNextLevel[currentLevel - 1];
 
         // Повышаем уровень
-        currentLevel++;
-
-        // Вызываем событие повышения уровня
-        onLevelUp.Invoke();
+        currentLevel++;        
 
         // Показываем сообщение о новом уровне
         Debug.Log($"Level Up! Now level {currentLevel}");
+
+        //SceneManager.LoadScene("LevelUpUI", LoadSceneMode.Additive);
+
+        levelUpCanvas.SetActive(true);
+
+        List<UpgradeCard> allAvailable = levelUpUI.GetAllAvailableCards();
+        List<UpgradeCard> randomCards = levelUpUI.GetRandomCards(3, allAvailable);
+        levelUpUI.ShowCards(randomCards);
+        GameManager.Instance.PauseGame();
 
         // Проверяем, не нужно ли снова повысить уровень
         CheckLevelUp();
