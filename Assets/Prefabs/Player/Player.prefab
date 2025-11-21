@@ -357,9 +357,8 @@ MonoBehaviour:
   experienceSlider: {fileID: 0}
   levelText: {fileID: 0}
   experienceText: {fileID: 0}
-  onLevelUp:
-    m_PersistentCalls:
-      m_Calls: []
+  levelUpCanvas: {fileID: 0}
+  levelUpUI: {fileID: 0}
 --- !u!114 &9021184312782405009
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -372,8 +371,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a81fa1e5214771247aa3ebdcb2df8303, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  yinYangBallPrefabs:
+  - {fileID: 5005553568060275331, guid: f88dcdea5f57f854f8aafe546404b1f3, type: 3}
+  - {fileID: 0}
+  - {fileID: 6390075365946444225, guid: bca571877d6efb54d83897ec9dcd1927, type: 3}
+  - {fileID: 7217810165688753187, guid: 60cd7fff7536a6141b608c848ef419da, type: 3}
+  - {fileID: 8627726334625920307, guid: 0b3dd19f619e8c24da1a98d93298a8db, type: 3}
+  - {fileID: 1398818488791757081, guid: 7fa7aa2ce9bdb2a4780d1963fdaee346, type: 3}
+  yinYangBallActivate: 0000000000
   yinYangBallPrefab: {fileID: 5005553568060275331, guid: f88dcdea5f57f854f8aafe546404b1f3, type: 3}
-  yinYangBallActivate: 0
   yinYangBallPrefab_1A: {fileID: 6390075365946444225, guid: bca571877d6efb54d83897ec9dcd1927, type: 3}
   yinYangBallActivate_1A: 0
   yinYangBallPrefab_2A: {fileID: 7217810165688753187, guid: 60cd7fff7536a6141b608c848ef419da, type: 3}
@@ -382,8 +388,15 @@ MonoBehaviour:
   yinYangBallActivate_1B: 0
   yinYangBallPrefab_2B: {fileID: 1398818488791757081, guid: 7fa7aa2ce9bdb2a4780d1963fdaee346, type: 3}
   yinYangBallActivate_2B: 0
+  reimuSigillPrefabs:
+  - {fileID: 8733645938917866271, guid: fb6b65634ed73f740b15eb9b38f210de, type: 3}
+  - {fileID: 0}
+  - {fileID: 8733645938917866271, guid: 6b3a99610ab098742b747ac33bee5e4a, type: 3}
+  - {fileID: 8733645938917866271, guid: aac37f6b072229847af61c1b05a6925d, type: 3}
+  - {fileID: 8733645938917866271, guid: abbc874bc7eb0774d8f2491dcd38452d, type: 3}
+  - {fileID: 8733645938917866271, guid: 3eb63478bca260542a66e4e88c81bd96, type: 3}
+  reimuSigillActivate: 0000000000
   reimuSigillPrefab: {fileID: 8733645938917866271, guid: fb6b65634ed73f740b15eb9b38f210de, type: 3}
-  reimuSigillActivate: 0
   reimuSigillPrefab_A1: {fileID: 8733645938917866271, guid: 6b3a99610ab098742b747ac33bee5e4a, type: 3}
   reimuSigillActivate_A1: 0
   reimuSigillPrefab_A2: {fileID: 8733645938917866271, guid: aac37f6b072229847af61c1b05a6925d, type: 3}
@@ -391,4 +404,21 @@ MonoBehaviour:
   reimuSigillPrefab_B1: {fileID: 8733645938917866271, guid: abbc874bc7eb0774d8f2491dcd38452d, type: 3}
   reimuSigillActivate_B1: 0
   reimuSigillPrefab_B2: {fileID: 8733645938917866271, guid: 3eb63478bca260542a66e4e88c81bd96, type: 3}
-  reimuSigillActivate_B2: 1
+  reimuSigillActivate_B2: 0
+  barrierlPrefabs:
+  - {fileID: 6604055452825404138, guid: 9bb137eadf7ec40488b1d78bb59c1f11, type: 3}
+  - {fileID: 0}
+  - {fileID: 2104462047664172221, guid: a264d29e656b5f94c901884819f7bbbd, type: 3}
+  - {fileID: 3688297876844271323, guid: 9011454929679444aa27745859c1ca6e, type: 3}
+  - {fileID: 3071657406872268568, guid: a36d1929e133301419b3dfd0920d6cb4, type: 3}
+  - {fileID: 4152714167843495924, guid: f0fa9aaed632cd24ab1d5620583119ce, type: 3}
+  barrierActivate: 0000000000
+  barrierlPrefab: {fileID: 6604055452825404138, guid: 9bb137eadf7ec40488b1d78bb59c1f11, type: 3}
+  barrierlPrefab_A1: {fileID: 0}
+  barrierActivate_A1: 0
+  barrierlPrefab_A2: {fileID: 0}
+  barrierActivate_A2: 0
+  barrierlPrefab_B1: {fileID: 3071657406872268568, guid: a36d1929e133301419b3dfd0920d6cb4, type: 3}
+  barrierActivate_B1: 0
+  barrierlPrefab_B2: {fileID: 0}
+  barrierActivate_B2: 0

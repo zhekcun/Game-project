@@ -1,5 +1,6 @@
-﻿using UnityEngine;
-using System.Collections;
+﻿using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
 public abstract class BaseEnemy : MonoBehaviour
 {
     // Общие свойства для всех врагов
@@ -17,7 +18,9 @@ public abstract class BaseEnemy : MonoBehaviour
     // Переменные для замедления
     protected float originalMoveSpeed;
     protected float currentSlowMultiplier = 1f;
-    protected Coroutine slowCoroutine;
+
+    private List<SlowEffect> activeSlows = new List<SlowEffect>();
+    protected Coroutine slowUpdateCoroutine;
 
     // Ссылка на корутину отталкивания для возможности остановки
     private Coroutine repulsionCoroutine;
@@ -27,7 +30,7 @@ public abstract class BaseEnemy : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
 
         // Сохраняем оригинальную скорость
-        originalMoveSpeed = moveSpeed;
+        originalMoveSpeed = moveSpeed; 
 
         // Находим игрока
         GameObject player = GameObject.FindGameObjectWithTag("Player");
@@ -91,47 +94,136 @@ public abstract class BaseEnemy : MonoBehaviour
     }
 
     // Метод для применения замедления
+    //public virtual void ApplySlow(float slowMultiplier, float duration)
+    //{
+
+    //    // Останавливаем предыдущее замедление если есть
+    //    if (slowCoroutine != null)
+    //    {
+    //        StopCoroutine(slowCoroutine);
+    //    }
+
+    //    // Запускаем новое замедление
+    //    slowCoroutine = StartCoroutine(SlowEffect(slowMultiplier, duration));
+    //}
     public virtual void ApplySlow(float slowMultiplier, float duration)
     {
-        // Останавливаем предыдущее замедление если есть
-        if (slowCoroutine != null)
+        // Добавляем новое замедление в список
+        activeSlows.Add(new SlowEffect(slowMultiplier, duration));
+
+        // Запускаем корутину обновления если еще не запущена
+        if (slowUpdateCoroutine == null)
         {
-            StopCoroutine(slowCoroutine);
+            slowUpdateCoroutine = StartCoroutine(SlowUpdateRoutine());
         }
 
-        // Запускаем новое замедление
-        slowCoroutine = StartCoroutine(SlowEffect(slowMultiplier, duration));
+        // Немедленно применяем изменения
+        RecalculateMoveSpeed();
     }
+
+    private IEnumerator SlowUpdateRoutine()
+    {
+        while (activeSlows.Count > 0)
+        {
+            // Уменьшаем длительность всех активных замедлений
+            for (int i = activeSlows.Count - 1; i >= 0; i--)
+            {
+                activeSlows[i].remainingDuration -= Time.deltaTime;
+
+                // Удаляем завершенные эффекты
+                if (activeSlows[i].remainingDuration <= 0f)
+                {
+                    activeSlows.RemoveAt(i);
+                }
+            }
+
+            // Пересчитываем скорость
+            RecalculateMoveSpeed();
+
+            yield return null;
+        }
+
+        // Все эффекты закончились
+        slowUpdateCoroutine = null;
+    }
+    private void RecalculateMoveSpeed()
+    {
+        if (activeSlows.Count == 0)
+        {
+            moveSpeed = originalMoveSpeed;
+            return;
+        }
+
+        // Находим самое сильное замедление (самый маленький множитель)
+        float currentMultiplier = 1f;
+        foreach (var slow in activeSlows)
+        {
+            currentMultiplier *= slow.multiplier;            
+        }
+
+        moveSpeed = originalMoveSpeed * currentMultiplier;
+    }
+
+    // Очистка всех эффектов (например, при смерти)
+    public void ClearAllSlows()
+    {
+        activeSlows.Clear();
+        if (slowUpdateCoroutine != null)
+        {
+            StopCoroutine(slowUpdateCoroutine);
+            slowUpdateCoroutine = null;
+        }
+        RecalculateMoveSpeed();
+    }
+
 
     // Корутина эффекта замедления
-    protected virtual IEnumerator SlowEffect(float slowMultiplier, float duration)
-    {
-        // Применяем замедление
-        currentSlowMultiplier = slowMultiplier;
-        moveSpeed = originalMoveSpeed * slowMultiplier;
+    //protected virtual IEnumerator SlowEffect(float slowMultiplier, float duration)
+    //{
+    //    // Применяем замедление
+    //    currentSlowMultiplier = slowMultiplier;
+    //    moveSpeed = originalMoveSpeed * slowMultiplier;
 
-        // Ждем указанную длительность
-        yield return new WaitForSeconds(duration);
+    //    // Ждем указанную длительность
+    //    yield return new WaitForSeconds(duration);
 
-        // Возвращаем нормальную скорость
-        moveSpeed = originalMoveSpeed;
-        currentSlowMultiplier = 1f;
-        slowCoroutine = null;
-    }
+    //    // Возвращаем нормальную скорость
+    //    moveSpeed = originalMoveSpeed;
+    //    currentSlowMultiplier = 1f;
+    //    slowCoroutine = null;
+    //}
 
     // Метод для снятия замедления
-    public virtual void RemoveSlow()
-    {
-        if (slowCoroutine != null)
-        {
-            StopCoroutine(slowCoroutine);
-        }
+    //public virtual void RemoveSlow()
+    //{
+    //    if (slowCoroutine != null)
+    //    {
+    //        StopCoroutine(slowCoroutine);
+    //    }
 
-        moveSpeed = originalMoveSpeed;
-        currentSlowMultiplier = 1f;
-        slowCoroutine = null;
-    }
+    //    moveSpeed = originalMoveSpeed;
+    //    currentSlowMultiplier = 1f;
+    //    slowCoroutine = null;
+    //}
 
     // Виртуальный метод для дополнительной логики в наследниках
     protected virtual void AdditionalUpdateLogic() { }
+
+    
+    private class SlowEffect
+    {
+        public float multiplier;
+        public float remainingDuration;
+
+        public SlowEffect(float multiplier, float duration)
+        {
+            this.multiplier = multiplier;
+            this.remainingDuration = duration;
+        }
+    }
+
+    public virtual float GetmoveSpeed()
+    {
+        return moveSpeed;
+    }
 }

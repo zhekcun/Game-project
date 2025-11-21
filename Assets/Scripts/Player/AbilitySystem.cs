@@ -78,6 +78,10 @@ public class AbilitySystem : MonoBehaviour
                 Destroy(currentReimuSigill);
                 currentReimuSigill = Instantiate(reimuSigillPrefabs[card.level-1], transform.position, Quaternion.identity, transform);
                 break;
+            case AbilityType.Barrier:
+                Destroy(currentBarrier);
+                currentBarrier = Instantiate(barrierlPrefabs[card.level - 1], transform.position, Quaternion.identity, transform);
+                break;
                 // добавь остальные способности
         }
     }

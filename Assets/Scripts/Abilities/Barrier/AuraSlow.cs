@@ -8,19 +8,33 @@ public class AuraSlow : MonoBehaviour
     [SerializeField] private float slowMultiplier = 0.5f;
     [SerializeField] private LayerMask enemyLayer = 1 << 6;
 
+    [SerializeField] private float checkInterval = 0.1f;
+
+    private float checkTimer; 
+    Collider2D[] enemies;
+
+
     private void Update()
     {
-        Collider2D[] enemies = Physics2D.OverlapCircleAll(transform.position, slowRadius, enemyLayer);
+        bool shouldApplySlow = false;
+        checkTimer -= Time.deltaTime;
+        if (checkTimer <= 0f)
+        {
+            enemies = Physics2D.OverlapCircleAll(transform.position, slowRadius, enemyLayer);
+            checkTimer = checkInterval;
+            shouldApplySlow = true;
+        }
 
         foreach (Collider2D enemyCollider in enemies)
         {
-            if (enemyCollider.CompareTag("Enemy"))
+            if (enemyCollider != null && enemyCollider.CompareTag("Enemy"))
             {
                 BaseEnemy enemy = enemyCollider.GetComponent<BaseEnemy>();
                 if (enemy != null)
                 {
                     // Постоянно обновляем замедление пока враг в радиусе
-                    enemy.ApplySlow(slowMultiplier, 0.2f);
+                    if (shouldApplySlow)
+                        enemy.ApplySlow(slowMultiplier, checkInterval);
                 }
             }
         }

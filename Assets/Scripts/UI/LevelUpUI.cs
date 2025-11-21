@@ -144,6 +144,67 @@ public class LevelUpUI : MonoBehaviour
             abilityType = AbilityType.ReimuSigil,
             nextLevels = new int[] {},
             isUnlocked = false
+        },
+
+         new UpgradeCard
+        {
+            cardName = "ReimuBarrier_0",
+            sprite = BarrierSprite,
+            description = "Получить барьер, который отталкивает противников",
+            level = 1,
+            abilityType = AbilityType.Barrier,
+            nextLevels = new int[] {2},
+            isUnlocked = false
+        },
+        new UpgradeCard
+        {
+            cardName = "ReimuBarrier_1",
+            sprite = BarrierSprite,
+            description = "Выбрать улучшение",
+            level = 2,
+            abilityType = AbilityType.Barrier,
+            nextLevels = new int[] {3,5},
+            isUnlocked = false
+        },
+        new UpgradeCard
+        {
+            cardName = "ReimuBarrier_A1",
+            sprite = BarrierSprite,
+            description = "Барьер отталкивает сильнее, а также наносит урон при отталкивании",
+            level = 3,
+            abilityType = AbilityType.Barrier,
+            nextLevels = new int[] {4},
+            isUnlocked = false
+        },
+        new UpgradeCard
+        {
+            cardName = "ReimuBarrier_A2",
+            sprite = BarrierSprite,
+            description = "При отталкивании барьер оставляет после себя торнадо, которое наносит урон и замедляет",
+            level = 4,
+            abilityType = AbilityType.Barrier,
+            nextLevels = new int[] {},
+            isUnlocked = false
+        },
+        new UpgradeCard
+        {
+            cardName = "ReimuBarrier_B1",
+            sprite = BarrierSprite,
+            description = "Барьер также пассивно замедляет всех противников вокруг героя",
+            level = 5,
+            abilityType = AbilityType.Barrier,
+            nextLevels = new int[] {6},
+            isUnlocked = false
+        },
+        new UpgradeCard
+        {
+            cardName = "ReimuBarrier_B2",
+            sprite = BarrierSprite,
+            description = "Барьер блокирует одно получение урона раз в 3 минуты и сильно отталкивает",
+            level = 6,
+            abilityType = AbilityType.Barrier,
+            nextLevels = new int[] {},
+            isUnlocked = false
         }
     };
     }
