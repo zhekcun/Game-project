@@ -67,7 +67,8 @@ public class Yingyan_2A : MonoBehaviour
                 if (laserScript != null)
                 {
                     Vector2 newDirection = (GetMouseWorldPosition() - (Vector2)orbs[i].position).normalized;
-                    laserScript.UpdateDirection(newDirection);
+                    if (GameManager.Instance.IsPaused()==false) // если на паузе, не обновлять луч
+                        laserScript.UpdateDirection(newDirection);
                 }
             }
         }

@@ -44,7 +44,7 @@ public class Barrier : MonoBehaviour
         }
     }
 
-    private void ActivateRepulsion()
+    protected virtual void ActivateRepulsion()
     {
         // Находим всех врагов в радиусе
         Collider2D[] hitColliders = Physics2D.OverlapCircleAll(transform.position, repulsionRadius, enemyLayerMask);

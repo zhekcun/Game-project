@@ -15,6 +15,9 @@ public class PlayerHealth : MonoBehaviour
     private SpriteRenderer spriteRenderer;
     private Color originalColor;
 
+    private bool reimuBarrier = false;
+    private GameObject player;
+
     private void Awake()
     {
         currentHealth = maxHealth;
@@ -27,12 +30,21 @@ public class PlayerHealth : MonoBehaviour
 
     void Start()
     {
-        //currentHealth = maxHealth;        
+        player = GameObject.FindGameObjectWithTag("Player");
     }
 
     public void TakeDamage(int damage)
     {
         if (isInvincible) return;
+
+        if (reimuBarrier)
+        {
+            reimuBarrier = false;
+            ReimuBarrierBlockDamage reimuBarrierBlockDamage = player.GetComponentInChildren<ReimuBarrierBlockDamage>();
+            reimuBarrierBlockDamage.ReimuBarrierDeactivated();
+            StartCoroutine(BecomeInvincible());
+            return;
+        }
 
         currentHealth -= damage;
         Debug.Log($"Player took {damage} damage. Health: {currentHealth}/{maxHealth}");
@@ -78,12 +90,6 @@ public class PlayerHealth : MonoBehaviour
         isInvincible = false;
     }
 
-    private void BarrierBlockDamage()
-    {
-        if (!barrierBlockDamage)
-            barrierBlockDamage = true;
-    }
-
     private void Die()
     {
         Debug.Log("Player died!");
@@ -92,6 +98,11 @@ public class PlayerHealth : MonoBehaviour
         // - Перезагрузку уровня
         // - Меню Game Over
         gameObject.SetActive(false);
+    }
+
+    public void ReimuBarrierActivate() 
+    {
+        reimuBarrier = true;
     }
 
     public void Heal(int amount)
